@@ -296,7 +296,7 @@ test('the APK carries every file GitHub Pages publishes, or leaves it out on pur
   const glob = (p: string): RegExp => new RegExp(`^${p.replace(/\./g, '\\.').replace(/\*\*\//g, '(?:.*/)?').replace(/\*/g, '[^/]*')}$`);
   const bundled = all.filter((f) => includes.some((p) => glob(p).test(f)) && !leftOut.includes(f));
   assert.deepEqual(all.filter((f) => !bundled.includes(f) && !leftOut.includes(f)), [], 'published but neither bundled nor left out');
-  assert.equal(bundled.length, 80);
+  assert.equal(bundled.length, 81);
   for (const f of leftOut) assert.ok(all.includes(f), `${f} is on LEFT_OUT but not published`);
   // Nothing on the page loads the files left out.
   for (const f of ['index.html', 'app.js', ...readdirSync(join(ROOT, 'src')).map((n) => `src/${n}`)]) {
@@ -307,7 +307,7 @@ test('the APK carries every file GitHub Pages publishes, or leaves it out on pur
 test('when the APK has been built here, its web copy is byte for byte the website, but for the one injected line', { skip: !existsSync(join(ROOT, 'android/app/build/generated/webAssets/web/index.html')) && 'no Android build output beside the repository' }, () => {
   const web = 'android/app/build/generated/webAssets/web';
   const copied = walk(web).map((f) => f.slice(web.length + 1));
-  assert.equal(copied.length, 81);
+  assert.equal(copied.length, 82);
   for (const f of copied) {
     if (f === 'android-bridge.js') { assert.ok(bytes(`${web}/${f}`).equals(bytes(BRIDGE))); continue; }
     if (f === 'index.html') {

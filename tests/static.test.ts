@@ -317,7 +317,7 @@ test('the manifest of files: the repository holds exactly the expected files', (
   assert.deepEqual(all, [...MANIFEST].sort());
   assert.equal(readdirSync(join(ROOT, 'tests', 'goldens')).filter((f) => f.endsWith('.txt')).length, 40);
   assert.equal(readdirSync(join(ROOT, 'tests', 'goldens', 'followup')).filter((f) => f.endsWith('.txt')).length, FOLLOWUP_GOLDENS);
-  assert.equal(readdirSync(join(ROOT, 'switcher-icons')).length, 21);
+  assert.equal(readdirSync(join(ROOT, 'switcher-icons')).length, 22);
   assert.equal(readdirSync(join(ROOT, 'fonts', 'inter')).length, 39);
 });
 

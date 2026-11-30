@@ -246,16 +246,16 @@ test('the footer of index.html: the canonical lines, this app\'s own powered-by 
   assert.match(footer, /<p class="footer-law" id="law-date">Law and guidance checked on 12 October 2026\.<\/p>\n {6}<p class="footer-ai">Proudly powered by sovereign AI agents\.<\/p>/);
 });
 
-test('the carousel: 21 cards in ten sets in the 2026-10-15 order (Labs, MetadataScrubber, CheckLink, UsernameGenerator, SunApp, MoonApp, ServiceScheduler, the rest), this app last and current, the copies out of reach', () => {
+test('the carousel: 22 cards in ten sets in the 2026-11-23 order (Labs, MetadataScrubber, CheckLink, UsernameGenerator, Twinlit, SunApp, MoonApp, ServiceScheduler, the rest), this app last and current, the copies out of reach', () => {
   const html = read('index.html');
   const cards = [...html.matchAll(/<a href="([^"]+)" class="switcher-card"([^>]*)><img src="\/switcher-icons\/(\w+)\.svg" alt="" width="32" height="32"> <span>([^<]+)<\/span><\/a>/g)];
-  assert.equal(cards.length, 210);
-  const first = cards.slice(0, 21).map((m) => m[3]);
-  assert.deepEqual(first, ['labs', 'metadata', 'check', 'username', 'sun', 'moon', 'eclipse', 'scheduler', 'photo', 'garden', 'planet', 'star', 'tide', 'astro', 'beer', 'flare', 'meteor', 'nightmode', 'weather', 'eco', 'gdpr']);
+  assert.equal(cards.length, 220);
+  const first = cards.slice(0, 22).map((m) => m[3]);
+  assert.deepEqual(first, ['labs', 'metadata', 'check', 'username', 'twinlit', 'sun', 'moon', 'eclipse', 'scheduler', 'photo', 'garden', 'planet', 'star', 'tide', 'astro', 'beer', 'flare', 'meteor', 'nightmode', 'weather', 'eco', 'gdpr']);
   cards.forEach((m, i) => {
-    assert.equal(m[3], first[i % 21]);
+    assert.equal(m[3], first[i % 22]);
     assert.equal(/aria-current="page"/.test(m[2]!), m[3] === 'gdpr', `card ${i}`);
-    assert.equal(/aria-hidden="true" tabindex="-1"/.test(m[2]!), i >= 21, `card ${i}`);
+    assert.equal(/aria-hidden="true" tabindex="-1"/.test(m[2]!), i >= 22, `card ${i}`);
   });
   assert.ok(cards.find((m) => m[3] === 'gdpr')?.[1] === 'https://gdpr.stormberry.as' && cards.find((m) => m[3] === 'gdpr')?.[4] === 'GDPRLetterBuilder');
   assert.match(html, /<h2 class="switcher-title" id="switcher-title">Explore the Stormberry Ecosystem<\/h2>\n {4}<input type="checkbox" id="switcher-pause" class="switcher-pause"><label for="switcher-pause" class="switcher-pause-label">Pause the animation<\/label>/);
